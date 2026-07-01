@@ -1,0 +1,33 @@
+# ---------- .NET ----------
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+
+# ---------- Node / Next.js ----------
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------- Env & secrets ----------
+.env
+.env.local
+.env.*.local
+
+# ---------- Vercel ----------
+.vercel
+
+# ---------- Editor / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

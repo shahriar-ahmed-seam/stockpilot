@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   StockPilot — Design System
+   A cinematic, editorial dark theme: midnight canvas, indigo→violet energy,
+   warm gold highlights, glassmorphism and restrained motion.
+============================================================================= */
+
+@theme {
+  --color-ink-950: #05060d;
+  --color-ink-900: #0a0d1a;
+  --color-ink-850: #0e1222;
+  --color-ink-800: #131832;
+  --color-ink-700: #1c2344;
+  --color-ink-600: #2a3360;
+
+  --color-brand-400: #8b93ff;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+
+  --color-violet-400: #c084fc;
+  --color-violet-500: #a855f7;
+
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+
+  --color-mint-400: #34d399;
+  --color-rose-400: #fb7185;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+}
+
+:root {
+  --bg: var(--color-ink-950);
+  --fg: #eef1fb;
+  --muted: #9aa3c4;
+}
+
+* {
+  border-color: color-mix(in oklab, #ffffff 8%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-brand-500) 40%, transparent);
+  color: #fff;
+}
+
+/* ------------------------------ Scrollbar ------------------------------ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-700);
+  border-radius: 9999px;
+  border: 2px solid var(--color-ink-900);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-600);
+}
+
+/* ------------------------------ Utilities ------------------------------ */
+@utility text-gradient {
+  background: linear-gradient(120deg, #ffffff 0%, var(--color-brand-400) 45%, var(--color-violet-400) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(120deg, var(--color-gold-300), var(--color-gold-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--color-ink-800) 55%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in oklab, #ffffff 10%, transparent);
+}
+
+@utility glass-strong {
+  background: color-mix(in oklab, var(--color-ink-850) 80%, transparent);
+  backdrop-filter: blur(24px);
+  border: 1px solid color-mix(in oklab, #ffffff 12%, transparent);
+}
+
+@utility card-grad {
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--color-ink-800) 90%, transparent),
+    color-mix(in oklab, var(--color-ink-900) 95%, transparent)
+  );
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(color-mix(in oklab, #ffffff 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, #ffffff 4%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility glow {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brand-500) 30%, transparent),
+    0 20px 60px -20px color-mix(in oklab, var(--color-brand-600) 60%, transparent);
+}
+
+/* ------------------------------ Animations ------------------------------ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-brand-500) 55%, transparent); }
+  70% { box-shadow: 0 0 0 14px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-fade-up { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in { animation: fade-in 1s ease both; }
+.animate-float { animation: float 7s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-700 { animation-delay: 0.7s; }
+
+/* Reveal-on-scroll (progressively enhanced via IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

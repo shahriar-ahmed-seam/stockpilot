@@ -1,0 +1,27 @@
+# =============================================================================
+# StockPilot API — Render Blueprint
+# Deploy: push this repo, then "New +" → "Blueprint" on render.com and point it
+# at the repository. Render builds the Docker image and injects $PORT.
+# =============================================================================
+services:
+  - type: web
+    name: stockpilot-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Jwt__SecretKey
+        generateValue: true
+      - key: Jwt__Issuer
+        value: StockPilot.Api
+      - key: Jwt__Audience
+        value: StockPilot.Clients
+      # Set to your Vercel URL(s), semicolon-separated, once the web app is live.
+      # Leave unset to allow all origins (demo default).
+      - key: Cors__AllowedOrigins
+        sync: false
